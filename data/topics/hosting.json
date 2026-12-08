@@ -71,7 +71,7 @@
         },
         {
           "label": "Gitまなび帳（push などの Git 操作）",
-          "url": "https://trendgoing-stack.github.io/git-manabi/",
+          "url": "https://git-manabi.trend-going.workers.dev/",
           "kind": "other"
         }
       ],

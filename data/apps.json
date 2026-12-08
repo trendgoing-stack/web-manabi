@@ -4,7 +4,7 @@
     "name": "筋トレ記録カレンダー",
     "summary": "筋トレの記録をカレンダーで管理するアプリ。鍛えた部位が色分けで表示され、統計のグラフやルーティンの保存もできる。",
     "repo": "workout-calendar",
-    "pagesUrl": "https://trendgoing-stack.github.io/workout-calendar/",
+    "pagesUrl": "https://workout-calendar.trend-going.workers.dev/",
     "techStack": "React + Vite + TypeScript"
   },
   {
@@ -12,7 +12,7 @@
     "name": "画像かんたん編集",
     "summary": "写真のリサイズ・圧縮・形式変換と、切り取り・ぼかし・文字入れを端末の中だけで行うアプリ。",
     "repo": "image-tool",
-    "pagesUrl": "https://trendgoing-stack.github.io/image-tool/",
+    "pagesUrl": "https://image-tool.trend-going.workers.dev/",
     "techStack": "バニラJS（ES Modules）"
   },
   {
@@ -20,7 +20,7 @@
     "name": "抽選ツール",
     "summary": "サイコロ・ルーレット・あみだくじ・チーム分けなど、「決める」「選ぶ」ための道具をまとめたアプリ。",
     "repo": "lottery-tools",
-    "pagesUrl": "https://trendgoing-stack.github.io/lottery-tools/",
+    "pagesUrl": "https://lottery-tools.trend-going.workers.dev/",
     "techStack": "バニラJS（ES Modules）"
   },
   {
@@ -28,7 +28,7 @@
     "name": "リバーシ",
     "summary": "入門から十段まで11段階のAIと対戦できるリバーシ。最善手のアシストや盤面の解説つき。",
     "repo": "reversi",
-    "pagesUrl": "https://trendgoing-stack.github.io/reversi/",
+    "pagesUrl": "https://reversi.trend-going.workers.dev/",
     "techStack": "バニラJS + Web Worker"
   },
   {
@@ -36,7 +36,7 @@
     "name": "Gitまなび帳",
     "summary": "Git・GitHub CLI・GitHub の操作を、「やりたいこと」とコマンド名の両方から引ける学習向けの辞典。",
     "repo": "git-manabi",
-    "pagesUrl": "https://trendgoing-stack.github.io/git-manabi/",
+    "pagesUrl": "https://git-manabi.trend-going.workers.dev/",
     "techStack": "バニラJS（ES Modules）"
   }
 ]

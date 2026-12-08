@@ -131,7 +131,7 @@ export function renderHelp() {
         h('ol', { class: 'bullets' }, h('li', {}, 'Safari でこのアプリを開く'), h('li', {}, '画面下の共有ボタン（□に↑のアイコン）をタップ'), h('li', {}, '「ホーム画面に追加」をタップ')),
         h('p', { class: 'muted small' }, '新しいバージョンがあると、画面の上に「更新があります（タップで再読み込み）」と表示されます。'),
       ),
-      sec('関連アプリ', h('p', {}, 'Git や GitHub の操作は、', extLink('Gitまなび帳', 'https://trendgoing-stack.github.io/git-manabi/'), 'で調べられます。')),
+      sec('関連アプリ', h('p', {}, 'Git や GitHub の操作は、', extLink('Gitまなび帳', 'https://git-manabi.trend-going.workers.dev/'), 'で調べられます。')),
     ),
   });
 }

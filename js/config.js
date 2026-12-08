@@ -1,10 +1,10 @@
 // アプリ全体の定数。
 
 /** アプリ本体の版。sw.js の VERSION と同じ値にする（tools/validate.html で確認） */
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.1.1';
 
 export const GITHUB_OWNER = 'trendgoing-stack';
-export const GIT_MANABI_URL = 'https://trendgoing-stack.github.io/git-manabi/';
+export const GIT_MANABI_URL = 'https://git-manabi.trend-going.workers.dev/';
 
 /** meta.json が読めなかったときに使うカテゴリ（meta.json と同じ内容） */
 export const FALLBACK_CATEGORIES = [

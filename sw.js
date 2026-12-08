@@ -8,7 +8,7 @@
 // - 別のオリジンへのリクエスト（GoatCounter への送信など）には介入しない（キャッシュせず、そのまま通す）
 // - tools/ 以下（検証ページなど）はキャッシュしない
 // - パスはすべて sw.js の場所からの相対パスなので、サブパス（/web-manabi/）でもそのまま動く
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const CACHE_PREFIX = 'webmanabi-';
 const CACHE = `${CACHE_PREFIX}v${VERSION}`;
 
@@ -112,8 +112,9 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
-      // 画面の表示は、いつもキャッシュ済みの index.html を返す（#/topic/… はハッシュなのでサーバーには関係ない）
-      const cached = req.mode === 'navigate' ? await cache.match('./index.html') : await cache.match(req, { ignoreSearch: true });
+      // 画面の表示は、いつもキャッシュ済みのトップページを返す（#/topic/… はハッシュなのでサーバーには関係ない）。
+      // './index.html' は使わない：Cloudflare は /index.html を / へ転送するため、その応答はページ表示に使えない
+      const cached = req.mode === 'navigate' ? await cache.match('./') : await cache.match(req, { ignoreSearch: true });
       if (cached) return cached;
       return fetch(req);
     })(),
