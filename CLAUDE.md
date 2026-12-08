@@ -1,13 +1,13 @@
 # Webまなび帳 — Claude Code 向けメモ
 
-自作アプリ 5 本で使った Web 技術を学ぶ学習用 PWA。公開先は GitHub Pages（https://trendgoing-stack.github.io/web-manabi/）。
+自作アプリ 5 本で使った Web 技術を学ぶ学習用 PWA。公開先は Cloudflare Workers（https://web-manabi.trend-going.workers.dev/）。
 
 ## 守ること
 
 - ビルド不要のバニラ JS（ES Modules）＋ HTML ＋ CSS。**外部ライブラリ・外部 CDN・Web フォントは使わない**
 - データ由来の文字列を `innerHTML` で入れない。`js/ui/dom.js` の `h()` と `textContent` で組み立てる
 - localStorage は `js/storage.js` だけがさわる。キーは `webmanabi:` で始める
-- パスはすべて `./` から始まる相対パス（サブパス配信のため）
+- パスはすべて `./` から始まる相対パス（どの階層で公開しても動くように）
 - 日付は端末のローカル日付（`js/date.js`）。UTC に変換しない
 - 入力欄の文字は 16px 以上、タップできる要素は 44px 以上
 - 説明文はオリジナルで書く（MDN・公式ドキュメントの転載禁止）。Markdown パーサーは使わない
@@ -20,7 +20,7 @@
 - `lastReviewed`（最終確認日）と `verifiedNote` は、作者が内容を確かめたときだけ記入する（Claude Code の下書きでは空のまま）
 - データを変えたら `node tools/validate-cli.mjs` でエラー 0 件を確認し（出題ロジックを変えたら `node tools/test-logic.mjs` も）、`data/meta.json` の `dataVersion` と `counts` を更新する
 - コード抜粋は参照用フォルダ（web-manabi の外に置いたクローン置き場。例：`~/manabi-sources/`）から、読み取り専用のコマンドだけで作る（許可・禁止の一覧は CONTENT.md）。`node tools/snippets.mjs extract|check` を使う
-- `trendgoing-stack.github.io` の下のアプリは localStorage を共有する。全削除は `webmanabi:` で始まるキーだけを消す
+- 全削除は `webmanabi:` で始まるキーだけを消す
 
 ## 手元で動かす
 

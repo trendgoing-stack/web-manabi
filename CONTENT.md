@@ -8,7 +8,7 @@ Webまなび帳の技術項目・アプリ情報・用語集・クイズの書�
 - **説明文はすべてオリジナルで書く**。MDN、web.dev、各サービスの公式ドキュメントの文章は転載しない（リンクは可）
 - **初心者が読んで分かる平易な日本語**で書く。専門用語は `[[用語]]` で用語集にリンクする
 - **確かでない数値は書かない**。iOS の対応バージョンなど、確かめていない値は「要確認」と書く。対応表は転載せず、MDN／Can I use にリンクする
-- Git／GitHub の操作は扱わない。関連する箇所では「Gitまなび帳」（https://trendgoing-stack.github.io/git-manabi/）にリンクする
+- Git／GitHub の操作は扱わない。関連する箇所では「Gitまなび帳」（https://git-manabi.trend-going.workers.dev/）にリンクする
 - **Claude Code が作った下書きでは、`lastReviewed` と `verifiedNote` を空にする**。作者が内容を確かめたときに記入する（「確認のルール」を参照）
 
 ## ファイル構成

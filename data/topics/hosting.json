@@ -20,7 +20,7 @@
         "GitHub Actions"
       ],
       "summary": "GitHub のリポジトリに置いたファイルを、そのまま Web サイトとして無料で公開できるサービス。HTTPS で配信される。",
-      "what": "GitHub Pages は、GitHub の[[リポジトリ]]にある HTML・CSS・JavaScript を、`https://ユーザー名.github.io/リポジトリ名/` の URL で公開してくれるサービスです。サーバー側でプログラムを動かす機能はなく、ファイルを配るだけの[[静的サイト]]向けです。",
+      "what": "GitHub Pages は、GitHub の[[リポジトリ]]にある HTML・CSS・JavaScript を、`https://ユーザー名.github.io/リポジトリ名/` の URL で公開してくれるサービスです。サーバー側でプログラムを動かす機能はなく、ファイルを配るだけの[[静的サイト]]向けです。\n\nここで紹介する自作アプリは、2026年12月に公開先を Cloudflare Workers へ移しました。下の「使われ方」は移行前の構成です。",
       "why": "自分でサーバーを用意しなくても、無料で [[HTTPS]] のサイトを公開できます。Service Worker やクリップボードのように HTTPS でないと動かない機能を、iPhone の実機で試す場所としても便利です。",
       "how": "公開の方法は大きく2つあります。1つは、指定したブランチ（例：`main` の `/ (root)`）の中身をそのまま公開する方法です。もう1つは、GitHub Actions でビルドなどの処理をしてから、その結果を公開する方法です。\n\nどちらの方法でも、リポジトリに push すると数分で公開中のサイトに反映されます（[[デプロイ]]）。push などの Git の操作は「Gitまなび帳」で確認できます。",
       "pitfalls": [
@@ -31,23 +31,23 @@
       "apps": [
         {
           "appId": "git-manabi",
-          "usage": "`main` ブランチの `/ (root)` をそのまま公開しています。ビルドの工程はなく、push した内容がそのまま配信されます。"
+          "usage": "移行前は、`main` ブランチの `/ (root)` をそのまま公開していました。ビルドの工程はなく、push した内容がそのまま配信されていました。"
         },
         {
           "appId": "image-tool",
-          "usage": "ブランチの中身をそのまま公開しています。`.nojekyll` という空のファイルを置いて、GitHub Pages が標準で行う Jekyll の処理を止めています。"
+          "usage": "移行前は、ブランチの中身をそのまま公開していました。`.nojekyll` という空のファイルを置いて、GitHub Pages が標準で行う Jekyll の処理を止めていました。"
         },
         {
           "appId": "reversi",
-          "usage": "GitHub Actions のワークフロー（`.github/workflows/deploy.yml`）で、`main` に push するたびにリポジトリの中身をそのまま公開しています。"
+          "usage": "移行前は、GitHub Actions のワークフロー（`.github/workflows/deploy.yml`）で、`main` に push するたびにリポジトリの中身をそのまま公開していました。"
         },
         {
           "appId": "lottery-tools",
-          "usage": "リバーシと同じく、GitHub Actions のワークフローでリポジトリの中身をそのまま公開しています。"
+          "usage": "移行前は、リバーシと同じく、GitHub Actions のワークフローでリポジトリの中身をそのまま公開していました。"
         },
         {
           "appId": "workout-calendar",
-          "usage": "GitHub Actions で `npm ci` と `npm run build` を実行し、ビルドで出力された `dist` フォルダを公開しています。"
+          "usage": "移行前は、GitHub Actions で `npm ci` と `npm run build` を実行し、ビルドで出力された `dist` フォルダを公開していました。"
         }
       ],
       "related": [
@@ -114,7 +114,7 @@
       "apps": [
         {
           "appId": "workout-calendar",
-          "usage": "`vite.config.ts` で `base: './'` を指定し、ビルド結果のパスをすべて相対パスにしています。GitHub Pages のサブパスでも、ドメインの直下でも同じビルドが動きます。",
+          "usage": "`vite.config.ts` で `base: './'` を指定し、ビルド結果のパスをすべて相対パスにしています。そのため、サブパス（GitHub Pages）でも、ドメインの直下（現在の Cloudflare Workers）でも同じビルドが動きます。",
           "snippet": {
             "file": "vite.config.ts",
             "startLine": 69,
@@ -126,7 +126,7 @@
         },
         {
           "appId": "reversi",
-          "usage": "`sw.js` のキャッシュ対象を `./index.html` のような相対パスで書き、`/reversi/` の下で公開しても動くようにしています。"
+          "usage": "`sw.js` のキャッシュ対象を `./index.html` のような相対パスで書き、`/reversi/` のような下の階層で公開しても、直下で公開しても動くようにしています。"
         },
         {
           "appId": "git-manabi",
@@ -188,7 +188,7 @@
       "apps": [
         {
           "appId": "workout-calendar",
-          "usage": "`.github/workflows/deploy.yml` で、Node.js を用意して `npm ci` と `npm run build` を実行し、`dist` フォルダを公開しています。ビルドと公開を別の job に分けています。",
+          "usage": "移行前は、`.github/workflows/deploy.yml` で、Node.js を用意して `npm ci` と `npm run build` を実行し、`dist` フォルダを公開していました。ビルドと公開を別の job に分けています。現在、このワークフローは無効にしています。",
           "snippet": {
             "file": ".github/workflows/deploy.yml",
             "startLine": 21,
@@ -200,11 +200,11 @@
         },
         {
           "appId": "reversi",
-          "usage": "ビルドはありませんが、ワークフローでリポジトリの中身（`path: .`）をそのまま公開しています。"
+          "usage": "ビルドはありませんが、移行前は、ワークフローでリポジトリの中身（`path: .`）をそのまま公開していました。"
         },
         {
           "appId": "lottery-tools",
-          "usage": "リバーシと同じく、ワークフローでリポジトリの中身をそのまま公開しています。"
+          "usage": "移行前は、リバーシと同じく、ワークフローでリポジトリの中身をそのまま公開していました。"
         }
       ],
       "related": [
@@ -258,11 +258,11 @@
       "apps": [
         {
           "appId": "image-tool",
-          "usage": "リポジトリのいちばん上に `.nojekyll` を置き、ブランチの中身をそのまま公開しています。"
+          "usage": "移行前は、リポジトリのいちばん上に `.nojekyll` を置き、ブランチの中身をそのまま公開していました。"
         },
         {
           "appId": "workout-calendar",
-          "usage": "`public/.nojekyll` に置き、Vite のビルドで `dist` の中にコピーされるようにしています。Service Worker のキャッシュ対象からは外しています（`vite.config.ts`）。",
+          "usage": "GitHub Pages で公開していたときのために `public/.nojekyll` に置き、Vite のビルドで `dist` の中にコピーされるようにしています。Service Worker のキャッシュ対象からは外しています（`vite.config.ts`）。",
           "snippet": {
             "file": "vite.config.ts",
             "startLine": 36,

@@ -142,7 +142,7 @@
         "同一オリジンポリシー"
       ],
       "summary": "`ユーザー名.github.io` の下にある複数のアプリは同じオリジンなので、localStorage などの保存場所を共有する。キーの付け方に注意が必要。",
-      "what": "ブラウザは、保存データを[[オリジン]]（https・ドメイン・ポートの組み合わせ）ごとに分けて守ります。`https://trendgoing-stack.github.io/reversi/` と `https://trendgoing-stack.github.io/lottery-tools/` はパスが違うだけなので、同じオリジンです。そのため、localStorage も同じ保存場所を使います。",
+      "what": "ブラウザは、保存データを[[オリジン]]（https・ドメイン・ポートの組み合わせ）ごとに分けて守ります。`https://ユーザー名.github.io/reversi/` と `https://ユーザー名.github.io/lottery-tools/` はパスが違うだけなので、同じオリジンです。そのため、localStorage も同じ保存場所を使います。\n\nここで紹介する自作アプリも、GitHub Pages で公開していた間はこの状態でした。現在の Cloudflare Workers ではアプリごとにドメイン名が違うため、保存場所は分かれています。",
       "why": "同じ名前のキー（例：`settings`）を別々のアプリが使うと、お互いのデータを上書きしてしまいます。また「全データ削除」を `localStorage.clear()` で作ると、ほかのアプリのデータまで消えてしまいます。",
       "how": "キーの先頭に、アプリごとの決まった文字（接頭辞）を付けます（例：`lt.`、`webmanabi:`）。削除するときは、その接頭辞で始まるキーだけを探して消します。\n\n反対に、同じオリジンのほかのアプリからは、自分のデータも読めてしまいます。人に見られて困る情報は保存しないようにします。",
       "pitfalls": [
@@ -214,7 +214,7 @@
       "summary": "多くの新しい Web の機能は、HTTPS で開いたページ（安全なコンテキスト）でしか使えない。",
       "what": "[[HTTPS]] は、通信を暗号化して、途中で盗み見られたり書き換えられたりしないようにする仕組みです。ブラウザは、HTTPS で開いたページや [[localhost]] を**安全なコンテキスト**として扱い、そこでだけ使える機能を用意しています。",
       "why": "Service Worker、クリップボード、共有シート、画面のスリープ防止などは、悪用されると困る強力な機能です。そのため、安全なコンテキストでしか使えません。手元のパソコンの IP アドレスに iPhone から http でつなぐと、これらの機能は動きません。",
-      "how": "JavaScript からは `window.isSecureContext` で、今のページが安全なコンテキストかどうかを確かめられます。\n\nGitHub Pages は HTTPS で配信されるため、push して公開したページを iPhone で開けば、これらの機能を実機で確かめられます。",
+      "how": "JavaScript からは `window.isSecureContext` で、今のページが安全なコンテキストかどうかを確かめられます。\n\nGitHub Pages や Cloudflare Workers の公開先は HTTPS で配信されるため、push して公開したページを iPhone で開けば、これらの機能を実機で確かめられます。",
       "pitfalls": [
         "パソコンでは localhost で動いたのに、iPhone から LAN の IP アドレスで開くと動かないことがある。",
         "HTTPS のページから http の画像やスクリプトを読み込むと、ブロックされることがある。"
@@ -222,7 +222,7 @@
       "apps": [
         {
           "appId": "image-tool",
-          "usage": "GitHub Pages の HTTPS で公開しているため、共有シート（Web Share API）で画像を渡せます。"
+          "usage": "公開先（Cloudflare Workers）が HTTPS のため、共有シート（Web Share API）で画像を渡せます。"
         },
         {
           "appId": "lottery-tools",

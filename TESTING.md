@@ -1,6 +1,6 @@
 # 実機確認チェックリスト（TESTING.md）
 
-iPhone（iOS 17 以降の Safari）で、GitHub Pages に公開した https://trendgoing-stack.github.io/web-manabi/ を開いて確認する。
+iPhone（iOS 17 以降の Safari）で、公開 URL https://web-manabi.trend-going.workers.dev/ を開いて確認する。
 「Safari」と「ホーム画面から起動」の両方で確かめる項目は、両方に印を付ける。ライトモードとダークモードの両方で読めることも、あわせて見る。
 
 ## 検索

@@ -4,8 +4,8 @@
 
 - ビルド不要のバニラ JavaScript（ES Modules）＋ HTML ＋ CSS。外部ライブラリ、外部 CDN、Web フォントは使わない（GoatCounter の `count.js` はリポジトリに同梱）
 - データ由来の文字列は `innerHTML` で入れず、`js/ui/dom.js` の `h()` と `textContent` で組み立てる。本文の記法（`[[用語]]`・`` `コード` ``・`**太字**`）は `js/ui/rich.js` が DOM にする
-- localStorage は `js/storage.js` だけがさわる。キーは `webmanabi:` で始める（同じ `github.io` のほかのアプリと保存場所を共有しているため）
-- パスはすべて `./` から始まる相対パス（サブパス `/web-manabi/` で公開するため）
+- localStorage は `js/storage.js` だけがさわる。キーは `webmanabi:` で始める（同じオリジンのほかのアプリと混ざらないように）
+- パスはすべて `./` から始まる相対パス（どの階層で公開しても動くように）
 - 日付は端末のローカル日付（`js/date.js`）で扱い、UTC に変換しない
 - 入力欄の文字は 16px 以上、タップできる要素は 44px 以上
 - iOS Safari 向けの注意：コピーと共有はタップのハンドラの中で同期的に始める。フラッシュカードは Pointer Events と `touch-action: pan-y`
@@ -55,7 +55,7 @@ python -m http.server 8766
 - http://localhost:8766/?sw … Service Worker を登録して試す。試し終わったら、ブラウザの開発者ツールで登録を解除し、キャッシュを消す
 - http://localhost:8766/tools/validate.html … データの検証
 
-iPhone の実機は、HTTPS でないとクリップボードや Service Worker が動かないため、GitHub Pages に push して確認する。
+iPhone の実機は、HTTPS でないとクリップボードや Service Worker が動かないため、push して公開 URL で確認する。
 
 ## 開発用ツール
 
