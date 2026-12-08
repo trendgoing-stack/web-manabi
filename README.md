@@ -3,7 +3,7 @@
 これまでに作った自作アプリ（筋トレ記録カレンダー、画像かんたん編集、抽選ツール、リバーシ、Gitまなび帳）で使った Web 技術やサービスを学ぶためのアプリです。
 Service Worker や Canvas API などの技術ごとに、やさしい解説と「自分のアプリでの使われ方」（コードの抜粋つき）を読めて、クイズとフラッシュカードで復習できます。
 
-**▶ アプリを開く: https://trendgoing-stack.github.io/web-manabi/**
+**▶ アプリを開く: https://web-manabi.trend-going.workers.dev/**
 
 登録やログインは不要です。無料で使えます。
 
@@ -56,7 +56,7 @@ AndroidやPCでも、ChromeやEdgeなどのブラウザで同じように使え�
 - 説明文はすべてオリジナルの要約です。正確な仕様は、各項目の参考リンク（公式ドキュメントや MDN）で確認してください
 - ブラウザの対応状況やサービスの仕様は変わることがあります。確認してから一定の日数（Claude Code の項目は 90 日、ほかは 180 日）がたった項目には「要再確認」のバッジが付きます
 - コードの抜粋は、記載したコミット時点のものです。最新版とは異なる場合があります
-- Git や GitHub の操作は扱っていません。[Gitまなび帳](https://trendgoing-stack.github.io/git-manabi/) で調べられます
+- Git や GitHub の操作は扱っていません。[Gitまなび帳](https://git-manabi.trend-going.workers.dev/) で調べられます
 
 ## はじめて使うときは
 
